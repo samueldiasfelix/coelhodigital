@@ -1,0 +1,23 @@
+{
+	// Config de build: estende o tsconfig base e emite apenas `src` para `dist`.
+	// Scripts e drizzle.config ficam de fora do artefato compilado (rodam via tsx).
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		// File Layout
+		"rootDir": "./src",
+		"outDir": "./dist",
+
+		// Emissão ligada (o base usa noEmit para type-check apenas).
+		"noEmit": false,
+		// Incompatível com emissão; só o config base (noEmit) precisa dele.
+		"allowImportingTsExtensions": false,
+
+		// Other Outputs
+		"removeComments": true,
+		"sourceMap": true,
+		"declaration": true,
+		"declarationMap": true
+	},
+	"include": ["src"],
+	"exclude": ["dist", "scripts", "drizzle.config.ts"]
+}

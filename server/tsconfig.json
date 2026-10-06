@@ -1,0 +1,49 @@
+{
+	// Visit https://aka.ms/tsconfig to read more about this file
+	//
+	// Config base / usado pelo editor. Faz type-check do projeto inteiro
+	// (src + scripts + drizzle.config.ts) sem emitir nada. A emissão para
+	// `dist` fica isolada em `tsconfig.app.json`, que estende este arquivo.
+	"compilerOptions": {
+		"paths": {
+			"#/*": ["./src/*"]
+		},
+
+		// Environment Settings
+		// See also https://aka.ms/tsconfig/module
+		"target": "ESNext",
+		"module": "Preserve",
+		"moduleResolution": "bundler",
+		// For nodejs:
+		"lib": ["esnext"],
+		"types": ["node"],
+		// and npm install -D @types/node
+
+		// Checagem sem emissão. `allowImportingTsExtensions` permite que os
+		// scripts do CLI (`scripts/`, rodados via tsx) importem com extensão
+		// `.ts` — exige `noEmit`, por isso a emissão vive no config de build.
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+
+		// Stricter Typechecking Options
+		"noUncheckedIndexedAccess": true,
+		// "exactOptionalPropertyTypes": true,
+
+		// Style Options
+		"noImplicitReturns": true,
+		"noImplicitOverride": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noPropertyAccessFromIndexSignature": true,
+
+		// Recommended Options
+		"strict": true,
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"noUncheckedSideEffectImports": true,
+		"moduleDetection": "force",
+		"skipLibCheck": true
+	},
+	"exclude": ["dist"]
+}
